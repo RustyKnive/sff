@@ -23,4 +23,7 @@
 .lmsw-platz{max-width:1200px;margin:0 auto;padding:0 16px}
 .lmsw-platz .lmsw{max-width:none}   /* so breit wie das Raster (main: 1200 px, Rand 16 px) statt 1100 px */
 .lmsw-platz[hidden]{display:none}
+/* Zeile unter dem Kasten: Hinweis auf toj-net.ch (seit 2.29.3) */
+.toj-hinweis{margin:-12px 0 24px;padding:0 4px;font-size:.88rem;color:var(--muted)}
+.toj-hinweis a{color:inherit}
 @media print{.lmsw-platz{display:none!important}}
