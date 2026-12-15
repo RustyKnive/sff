@@ -4,7 +4,7 @@ Lern- und Nachschlageseite für die Sekundarstufe I: Kategorien wie Bäume, Amph
 je bis zu 4 Bilder, Beschreibung und Steckbrief. Diese Datei hält fest, was die Seite kann und wie sie dahin gekommen ist.
 Sie wird bei jeder neuen Möglichkeit ergänzt.
 
-**Stand:** 15. Dezember 2026 · Version 2.29.4 (Datenbank 32), neue Adresse https://sff.je-net.ch/ · 25 Kategorien mit 420 sichtbaren Einträgen · rund 1420 eigene Bilder (davon 19 KI-Infografiken) ·
+**Stand:** 15. Dezember 2026 · Version 2.30.0 (Datenbank 32), neue Adresse https://sff.je-net.ch/ · 25 Kategorien mit 420 sichtbaren Einträgen · rund 1420 eigene Bilder (davon 19 KI-Infografiken) ·
 73 Verwechslungspaare (71 im Duell) · Tierstimmen für 28 Arten · 54 Forscheraufträge · 5 Kantone (Glarus 101 Einträge; Graubünden, St. Gallen, Zürich, Tessin mit Vorschlägen) ·
 Anleitung für Lehrpersonen als PDF (Mittelstufe und Oberstufe) · Entdeckungskarte mit 85 Orten (Glarus 23) · 71 verknüpfte Einträge (Vorschläge) · 4 Nahrungsnetze · 5 Themenpfade (4 zum Glarnerland)
 
@@ -20,6 +20,8 @@ Anleitung für Lehrpersonen als PDF (Mittelstufe und Oberstufe) · Entdeckungska
   Die Übersicht zeigt zuerst **9 Kategorien**; «Weitere Kategorien» blendet die übrigen ein (seit 2.29.0).
 - **Kostenlos** und ohne Anmeldung, ohne Preise, Abos oder Werbung für bezahlte Angebote (seit 2.29.4; vorher von 2.29.0 bis 2.29.3 ein Kasten mit Angeboten von lms.je-net.ch).
 - **Suche** über alle Kategorien: deutscher Name, lateinischer Name oder Kategorie, ohne Rücksicht auf Umlaute und Grossschreibung.
+  Seit 2.30.0 auch im **Volltext** (Beschreibung, einfache Fassung, Steckbrief, Verwechslungsgefahr, Hinweise der Kantone);
+  Treffer im Namen stehen zuerst, bei mehreren Wörtern müssen alle vorkommen.
 - **Knöpfe «Lernen», «Spielen» und «Drucken»** gleich neben der Suche (Übersicht und Kategorien): führen direkt zur LernApp, zu den Spielen und zum PDF-Druck, damit man diese auch ohne Menü findet. Ein «?» daneben erklärt kurz, was die Seite kann.
 - **Einführung beim ersten Besuch:** vier kurze Schritte (Ansehen – Lernen – Spielen – Womit beginnen?), überspringbar, erscheint danach nicht mehr von selbst.
 - **Kategorie** mit einer Karte pro Eintrag: durch die Bilder und den Steckbrief blättern (Pfeile, Punkte, Tastatur).
@@ -681,6 +683,14 @@ sind der allererste Kontakt und das Finden der Erklärungen. Die Spiele entdeckt
 - Die Zeile «Weitere Apps von toj-apps» mit dem Link auf toj-net.ch bleibt.
 - Die Ideen zur Vermarktung sind aus der Liste «Offen und geplant» und aus der Verwaltung gestrichen.
 
+### 15. Dezember – Volltextsuche (Version 2.30.0)
+
+- Die Suche fand bisher nur Namen und Kategorien; «Kolibri» ergab nichts, obwohl das Wort beim Taubenschwänzchen steht.
+  Jetzt sucht sie auch in Beschreibung, einfacher Fassung, Steckbrief, Verwechslungsgefahr und den Hinweisen der Kantone.
+  Treffer im Namen stehen zuerst, danach die Treffer im Text; der Kopf sagt, wie viele davon im Text gefunden wurden.
+- Bei mehreren Wörtern müssen alle vorkommen; Wörter unter 3 Buchstaben zählen im Text nicht, weil sie fast überall stehen.
+- Platzhalter im Suchfeld, Hilfe und Anleitung für Lehrpersonen (PDF) angepasst.
+
 ---
 
 ## Versionen
@@ -736,6 +746,7 @@ sind der allererste Kontakt und das Finden der Erklärungen. Die Spiele entdeckt
 | 2.29.2 | 23.11.2026 | Fusszeile mit Link «Apps auf toj-net.ch» (Startseite der Web-Apps, neues Fenster) |
 | 2.29.3 | 23.11.2026 | Übersicht: Zeile «Weitere Apps von toj-apps» mit Link auf toj-net.ch unter dem Kasten der Lernplattform |
 | 2.29.4 | 15.12.2026 | Kostenlos ohne alles mit Geld: Kasten mit den Angeboten von lms.je-net.ch entfernt, Hinweis «kostenlos» in der Hilfe |
+| 2.30.0 | 15.12.2026 | Volltextsuche: Beschreibung, Steckbrief, Verwechslungsgefahr und Kantonshinweise, Namenstreffer zuerst |
 
 Ab 2.0.0 bekommt jede Veröffentlichung hier eine Zeile.
 

@@ -756,7 +756,7 @@ function applyBrand(){
   BRAND_PROPS.forEach(p => root.style.removeProperty(p));   // zuerst die Grundfarben aus css/basis.css lesen
   document.body.classList.toggle("region", !!REGION);
   document.querySelector('meta[name="theme-color"]').content = REGION ? REGION.color : "#2f6b3a";
-  searchEl.placeholder = REGION ? `Suchen im ${REGION.title}: Name oder lateinischer Name` : "Suchen: Name oder lateinischer Name";
+  searchEl.placeholder = REGION ? `Suchen im ${REGION.title}: Name oder Stichwort` : "Suchen: Name oder Stichwort";
   showRegionSwitch();
   if(!REGION) return;
   const css = getComputedStyle(root);
@@ -2078,7 +2078,7 @@ function showCatBar(cat){
 // Kurze Erklärungen bei den «?»-Knöpfen: beim Darüberfahren sichtbar, ein Klick hält sie offen (mit Link zur Hilfe)
 const HELP = {
   start:{ title:"So funktioniert die Seite", text:"Eine Kachel öffnet eine Kategorie mit Bildern und Steckbriefen. "
-    + "Die Suche findet Einträge in allen Kategorien. «Lernen» übt die Namen mit einem Karteikasten, «Spielen» führt zu "
+    + "Die Suche findet Einträge in allen Kategorien, auch über Wörter im Text. «Lernen» übt die Namen mit einem Karteikasten, «Spielen» führt zu "
     + "Memory, Verwechslungs-Duell und Steckbrief-Detektiv, «Drucken» erstellt Steckbriefe, Arbeitsblätter und Memory-Karten." },
   karte:{ title:"Karten ansehen", text:"Mit den Pfeilen, den Punkten oder durch Wischen blätterst du durch die Bilder; "
     + "die letzte Seite zeigt Beschreibung und Steckbrief, bei Tieren oft mit Stimme. Ein Tipp aufs Bild zeigt es gross, dort kannst du zoomen. "
@@ -2736,14 +2736,32 @@ const searchRow = document.getElementById("searchRow");
 const quickLearn = document.getElementById("quickLearn");
 const SEARCH_MAX = 30;
 let searchTimer = null;
+/* Volltext eines Eintrags für die Suche: Beschreibung, einfache Fassung, Steckbrief, Verwechslungsgefahr und Hinweise
+   der Kantone, normalisiert wie die Namen (lernNorm). Zwischengespeichert pro Eintrag; neue Daten bringen neue Objekte. */
+const searchCache = new WeakMap();
+function searchText(item){
+  let t = searchCache.get(item);
+  if(t === undefined){
+    t = lernNorm([item.t, item.e, ...item.f.flatMap(x => [x.k, x.v]), ...item.cf.flatMap(x => [x.name, x.diff]),
+      ...Object.values(item.reg)].filter(Boolean).join(" "));
+    searchCache.set(item, t);
+  }
+  return t;
+}
 function runSearch(){
   const q = searchEl.value.trim();
   if(q.length < 2){ render(); return; }
   const n = lernNorm(q);
-  const hits = CATS.flatMap(cat => cat.items.filter(item =>
-    [item.n, item.s, cat.name].some(t => lernNorm(t || "").includes(n))).map(item => ({ cat, item })));
+  const words = q.split(/\s+/).map(lernNorm).filter(w => w.length >= 3);   // kürzere Wörter treffen fast überall
+  // Zuerst Treffer in Name, Untertitel und Kategorie, danach Volltext (seit 2.30.0): jedes Wort muss im Text vorkommen
+  const byName = [], byText = [];
+  for(const cat of CATS) for(const item of cat.items){
+    if([item.n, item.s, cat.name].some(t => lernNorm(t || "").includes(n))) byName.push({ cat, item });
+    else if(words.length){ const t = searchText(item); if(words.every(w => t.includes(w))) byText.push({ cat, item }); }
+  }
+  const hits = [...byName, ...byText];
   resetView(null);
-  setHead("Suche", hits.length ? `${hits.length} ${hits.length === 1 ? "Treffer" : "Treffer"} für «${q}»${hits.length > SEARCH_MAX ? `, die ersten ${SEARCH_MAX}` : ""}.`
+  setHead("Suche", hits.length ? `${hits.length} Treffer für «${q}»${byText.length ? ` (${byText.length} davon im Text)` : ""}${hits.length > SEARCH_MAX ? `, die ersten ${SEARCH_MAX}` : ""}.`
     : `Nichts gefunden für «${q}».`);
   grid.append(...hits.slice(0, SEARCH_MAX).map(h => cardOf(h.cat, h.item)));
   if(!hits.length) grid.append(proposeTile(null, q));

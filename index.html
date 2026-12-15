@@ -58,7 +58,7 @@
   <div class="region-hero" id="regionHero" hidden></div>
   <!-- Suche und direkte Wege zu LernApp und Druck (Übersicht, Kategorien, «Jetzt zu sehen») -->
   <div class="search-row" id="searchRow">
-    <input type="search" id="search" class="search" placeholder="Suchen: Name oder lateinischer Name" aria-label="Suchen" autocomplete="off">
+    <input type="search" id="search" class="search" placeholder="Suchen: Name oder Stichwort" aria-label="Suchen" autocomplete="off">
     <a class="quick quick-learn" id="quickLearn" href="#/lernapp" title="LernApp: Namen üben mit dem Karteikasten" aria-label="Lernen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13"/><path d="M9 8h6"/></svg><span>Lernen</span></a>
     <a class="quick quick-play" href="#/spiele" title="Spiele: Memory, Verwechslungs-Duell, Steckbrief-Detektiv" aria-label="Spielen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg><span>Spielen</span></a>
     <a class="quick quick-print" href="#/pdf" title="Steckbriefe, Arbeitsblatt oder Memory als PDF drucken" aria-label="Drucken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg><span>Drucken</span></a>
@@ -293,7 +293,9 @@
     </details>
     <details>
       <summary>Suchen</summary>
-      <p>Das Suchfeld oben findet Einträge in allen Kategorien, auch über den lateinischen Namen. Umlaute und
+      <p>Das Suchfeld oben findet Einträge in allen Kategorien, über den deutschen oder lateinischen Namen und über Wörter
+        in Beschreibung, Steckbrief und Verwechslungsgefahr («Kolibri» findet das Taubenschwänzchen). Treffer im Namen stehen
+        zuerst. Bei mehreren Wörtern müssen alle vorkommen. Umlaute und
         Gross- und Kleinschreibung spielen keine Rolle («Aesche» findet «Äsche»). <kbd>Esc</kbd> leert das Feld.</p>
       <p><b>Fehlt etwas?</b> Am Ende jeder Kategorie und bei einer Suche ohne Treffer kannst du einen neuen Eintrag vorschlagen,
         ohne deinen Namen. Du bekommst eine Nummer; merke sie dir, falls deine Lehrperson danach fragt.</p>
