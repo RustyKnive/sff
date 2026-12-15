@@ -2748,6 +2748,44 @@ function searchText(item){
   }
   return t;
 }
+/* Stelle im Text für die Trefferliste (seit 2.31.0): Feld mit den meisten Suchwörtern, Ausschnitt um den ersten Treffer,
+   alle Suchwörter darin mit <mark>. normMap() normalisiert Zeichen für Zeichen wie lernNorm() und merkt sich für jedes
+   normalisierte Zeichen die Stelle im Original, damit sich der Treffer im Originaltext markieren lässt. */
+const SNIP_VOR = 50, SNIP_NACH = 110;
+function normMap(s){
+  let n = ""; const at = [];
+  for(let i = 0; i < s.length; i++) for(const ch of lernNorm(s[i])){ n += ch; at.push(i); }
+  return { n, at };
+}
+function searchSnippet(item, words){
+  const regionName = id => { const r = REGIONS.find(x => x.id === id); return r ? (r.title || "Kanton " + r.name) : "Kanton"; };
+  const fields = [["Beschreibung", item.t], ["Einfach erklärt", item.e], ...item.f.map(x => ["Steckbrief", `${x.k}: ${x.v}`]),
+    ...item.cf.map(x => [`Nicht verwechseln mit ${x.name}`, x.diff || x.name]), ...Object.entries(item.reg).map(([id, t]) => [regionName(id), t])];
+  let best = null;
+  for(const [label, text] of fields){
+    if(!text) continue;
+    const m = normMap(text), found = words.filter(w => m.n.includes(w)).length;
+    if(found && (!best || found > best.found)) best = { label, text, m, found };
+  }
+  if(!best) return "";
+  const { label, text, m } = best;
+  // Bereiche aller Suchwörter im Original
+  const ranges = [];
+  for(const w of words) for(let i = m.n.indexOf(w); i >= 0; i = m.n.indexOf(w, i + 1)) ranges.push([m.at[i], m.at[i + w.length - 1] + 1]);
+  ranges.sort((a, b) => a[0] - b[0]);
+  // Ausschnitt um den ersten Treffer, an Wortgrenzen
+  let from = Math.max(0, ranges[0][0] - SNIP_VOR), to = Math.min(text.length, ranges[0][0] + SNIP_NACH);
+  if(from > 0){ const sp = text.indexOf(" ", from); if(sp >= 0 && sp < ranges[0][0]) from = sp + 1; }
+  if(to < text.length){ const sp = text.lastIndexOf(" ", to); if(sp > ranges[0][1]) to = sp; }
+  let html = "", pos = from;
+  for(const [a, b] of ranges){
+    if(b <= pos || a >= to) continue;
+    html += esc(text.slice(pos, Math.max(pos, a))) + "<mark>" + esc(text.slice(Math.max(pos, a), Math.min(b, to))) + "</mark>";
+    pos = Math.min(b, to);
+  }
+  html += esc(text.slice(pos, to));
+  return `<b>${esc(label)}:</b> ${from > 0 ? "… " : ""}${html}${to < text.length ? " …" : ""}`;
+}
 function runSearch(){
   const q = searchEl.value.trim();
   if(q.length < 2){ render(); return; }
@@ -2757,13 +2795,24 @@ function runSearch(){
   const byName = [], byText = [];
   for(const cat of CATS) for(const item of cat.items){
     if([item.n, item.s, cat.name].some(t => lernNorm(t || "").includes(n))) byName.push({ cat, item });
-    else if(words.length){ const t = searchText(item); if(words.every(w => t.includes(w))) byText.push({ cat, item }); }
+    else if(words.length){ const t = searchText(item); if(words.every(w => t.includes(w))) byText.push({ cat, item, text:true }); }
   }
   const hits = [...byName, ...byText];
   resetView(null);
   setHead("Suche", hits.length ? `${hits.length} Treffer für «${q}»${byText.length ? ` (${byText.length} davon im Text)` : ""}${hits.length > SEARCH_MAX ? `, die ersten ${SEARCH_MAX}` : ""}.`
     : `Nichts gefunden für «${q}».`);
-  grid.append(...hits.slice(0, SEARCH_MAX).map(h => cardOf(h.cat, h.item)));
+  // Treffer im Text: Karte mit der Fundstelle darunter (.search-hit); die Karte selbst bleibt unverändert (Zwischenspeicher)
+  grid.append(...hits.slice(0, SEARCH_MAX).map(h => {
+    const card = cardOf(h.cat, h.item);
+    if(!h.text) return card;
+    const box = document.createElement("div");
+    box.className = "search-hit";
+    const p = document.createElement("p");
+    p.className = "search-snip";
+    p.innerHTML = searchSnippet(h.item, words);
+    box.append(card, p);
+    return box;
+  }));
   if(!hits.length) grid.append(proposeTile(null, q));
 }
 searchEl.addEventListener("input", () => { clearTimeout(searchTimer); searchTimer = setTimeout(runSearch, 200); });
