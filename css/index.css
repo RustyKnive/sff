@@ -191,6 +191,9 @@ dialog.lightbox::backdrop{background:rgba(0,0,0,.9)}
 .lern-cats label{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;background:var(--card);cursor:pointer}
 .lern-cats input{accent-color:var(--accent);width:18px;height:18px}
 .lern-cats small,.lern-hint{color:var(--muted)}
+.lern-group{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;margin-top:8px;font-weight:700}
+.lern-group:first-child{margin-top:0}
+.page button.lern-group-all:not(.nav):not(.dot){padding:3px 12px;font-size:.85rem}
 .lern-hint{font-size:.88rem}
 .lern-stats{display:flex;flex-wrap:wrap;gap:8px 24px;margin:4px 0 8px}
 .lern-stats b{font-size:1.4rem;color:var(--accent);margin-right:4px}
@@ -305,6 +308,21 @@ header p.goal b{color:var(--accent)}
 .cat-share svg{width:16px;height:16px}
 .chip{padding:6px 14px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:.92rem;text-decoration:none}
 .chip:hover{background:var(--accent);color:var(--card)}
+
+/* Oberbegriffe über den Kacheln und verwandte Kategorien in einer Kategorie (seit 2.32.0) */
+.group-bar{display:flex;flex-wrap:wrap;gap:8px;margin:16px -54px 0 0}
+.group-bar[hidden],.cat-rel[hidden]{display:none}
+.group-chip{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 14px;border-radius:99px;
+  border:1px solid var(--accent-soft);background:var(--card);color:var(--accent);font-weight:600;font-size:.92rem;text-decoration:none}
+.group-chip small{color:var(--muted);font-weight:500}
+.group-chip:hover{background:var(--accent-soft)}
+.group-chip[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--card)}
+.group-chip[aria-current] small{color:inherit;opacity:.85}
+.cat-rel{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:10px -54px 0 0;font-size:.92rem}
+.cat-rel-group{padding:3px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:600;text-decoration:none}
+.cat-rel-group:hover{background:var(--accent);color:var(--card)}
+.cat-rel-label{color:var(--muted)}
+.cat-rel a:not(.cat-rel-group){color:var(--accent)}
 
 /* Spiele-Seite und Hinweis in der LernApp */
 #page-spiele .game:first-child{margin-top:0;padding-top:0;border-top:none}

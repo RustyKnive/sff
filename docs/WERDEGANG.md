@@ -4,7 +4,7 @@ Lern- und Nachschlageseite für die Sekundarstufe I: Kategorien wie Bäume, Amph
 je bis zu 4 Bilder, Beschreibung und Steckbrief. Diese Datei hält fest, was die Seite kann und wie sie dahin gekommen ist.
 Sie wird bei jeder neuen Möglichkeit ergänzt.
 
-**Stand:** 15. Dezember 2026 · Version 2.31.0 (Datenbank 32), neue Adresse https://sff.je-net.ch/ · 25 Kategorien mit 420 sichtbaren Einträgen · rund 1420 eigene Bilder (davon 19 KI-Infografiken) ·
+**Stand:** 15. Dezember 2026 · Version 2.32.0 (Datenbank 33), neue Adresse https://sff.je-net.ch/ · 25 Kategorien mit 420 sichtbaren Einträgen · rund 1420 eigene Bilder (davon 19 KI-Infografiken) ·
 73 Verwechslungspaare (71 im Duell) · Tierstimmen für 28 Arten · 54 Forscheraufträge · 5 Kantone (Glarus 101 Einträge; Graubünden, St. Gallen, Zürich, Tessin mit Vorschlägen) ·
 Anleitung für Lehrpersonen als PDF (Mittelstufe und Oberstufe) · Entdeckungskarte mit 85 Orten (Glarus 23) · 71 verknüpfte Einträge (Vorschläge) · 4 Nahrungsnetze · 5 Themenpfade (4 zum Glarnerland)
 
@@ -18,6 +18,9 @@ Anleitung für Lehrpersonen als PDF (Mittelstufe und Oberstufe) · Entdeckungska
   (jeden Tag ein anderer Eintrag aus wechselnden Kategorien, für alle gleich; «Noch eine» zeigt einen weiteren zufälligen Eintrag).
   Die Kategorie dieser Entdeckung ist die **Kategorie des Tages**: Sie steht an diesem Tag als erste Kachel, mit dem Schild «Kategorie des Tages».
   Die Übersicht zeigt zuerst **9 Kategorien**; «Weitere Kategorien» blendet die übrigen ein (seit 2.29.0).
+  Seit 2.32.0 stehen darüber die **Oberbegriffe** Pflanzen und Pilze, Tiere, Landschaft und Wetter, Schweiz: Ein Tipp zeigt alle Kategorien dazu
+  (eigene Adresse, z. B. `#/gruppe/tiere`). In einer Kategorie führt «Verwandt» zu den anderen Kategorien desselben Oberbegriffs;
+  LernApp, Spiele, Quiz und PDF gliedern ihre Auswahl danach.
 - **Kostenlos** und ohne Anmeldung, ohne Preise, Abos oder Werbung für bezahlte Angebote (seit 2.29.4; vorher von 2.29.0 bis 2.29.3 ein Kasten mit Angeboten von lms.je-net.ch).
 - **Suche** über alle Kategorien: deutscher Name, lateinischer Name oder Kategorie, ohne Rücksicht auf Umlaute und Grossschreibung.
   Seit 2.30.0 auch im **Volltext** (Beschreibung, einfache Fassung, Steckbrief, Verwechslungsgefahr, Hinweise der Kantone);
@@ -697,6 +700,19 @@ sind der allererste Kontakt und das Finden der Erklärungen. Die Spiele entdeckt
 - Bei Treffern im Text zeigt die Suche unter der Karte, wo das Wort steht: Beschreibung, einfache Fassung, eine Zeile des Steckbriefs,
   «Nicht verwechseln mit …» oder der Hinweis eines Kantons, mit einem kurzen Ausschnitt und dem markierten Suchwort.
 
+### 15. Dezember – Oberbegriffe (Version 2.32.0, Datenbank 33)
+
+- Mit 25 Kategorien und nur 9 Kacheln zu Beginn war Verwandtes schwer zu finden. Jetzt gehört jede Kategorie zu einem Oberbegriff:
+  **Pflanzen und Pilze** (Bäume, Sträucher, Alpenblumen, Wiesenblumen, Gräser, Pilze), **Tiere** (Säugetiere, Vögel, Reptilien, Amphibien,
+  Fische, Insekten, Falter, Schädlinge, Hunde, Nutztiere), **Landschaft und Wetter** (Steine, Berge, Gewässer, Naturwunder,
+  Wetterphänomene) und **Schweiz** (Sehenswürdigkeiten, Spezialitäten, Geschichte, Politik).
+- Startseite: Knöpfe «Alle» und die vier Oberbegriffe mit Anzahl; ein Oberbegriff zeigt alle seine Kategorien auf einmal und hat eine
+  eigene Adresse zum Teilen. In einer Kategorie die Zeile «Verwandt» mit den Nachbarkategorien.
+- LernApp: Kategorien nach Oberbegriff gegliedert, «alle wählen» nimmt einen ganzen Oberbegriff. Spiele, Quiz und PDF: Auswahl gegliedert.
+- Verwaltung: Oberbegriff in den Einstellungen der Kategorie wählen; bei einer neuen Kategorie schlägt Claude ihn vor.
+- Datenbank 033: neue Spalte für den Oberbegriff, die 25 Kategorien schon zugeteilt. Die Liste der Oberbegriffe steht im Code,
+  damit Anzeige und Verwaltung dieselben Namen haben.
+
 ---
 
 ## Versionen
@@ -754,6 +770,7 @@ sind der allererste Kontakt und das Finden der Erklärungen. Die Spiele entdeckt
 | 2.29.4 | 15.12.2026 | Kostenlos ohne alles mit Geld: Kasten mit den Angeboten von lms.je-net.ch entfernt, Hinweis «kostenlos» in der Hilfe |
 | 2.30.0 | 15.12.2026 | Volltextsuche: Beschreibung, Steckbrief, Verwechslungsgefahr und Kantonshinweise, Namenstreffer zuerst |
 | 2.31.0 | 15.12.2026 | Suche zeigt bei Treffern im Text die Fundstelle mit markiertem Suchwort |
+| 2.32.0 | 15.12.2026 | Oberbegriffe auf der Startseite, «Verwandt» in der Kategorie, gegliederte Auswahl (Datenbank 33) |
 
 Ab 2.0.0 bekommt jede Veröffentlichung hier eine Zeile.
 
@@ -819,6 +836,7 @@ Ab 2.0.0 bekommt jede Veröffentlichung hier eine Zeile.
 | `030_verknuepfungen_geprueft.sql` | Tabelle `entry_links` (verknüpfte Einträge, 71 Vorschläge), Spalten `checked_at` bei Einträgen und Kategorien mit automatischem Zurücksetzen bei Textänderung |
 | `031_vorschlaege_nahrungsnetz.sql` | Tabelle `entry_proposals` mit Funktion `propose_entry` (Vorschläge der Lernenden), Tabelle `foodwebs` mit 4 Nahrungsnetzen |
 | `032_glarner_themenpfade.sql` | Vier Themenpfade zum Kanton Glarus mit 38 Schritten und 11 Aufträgen |
+| `033_oberbegriffe.sql` | Spalte `categories.topic` (Oberbegriff), 25 Kategorien zugeteilt |
 
 ## Offen und geplant
 

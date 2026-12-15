@@ -38,19 +38,21 @@ let LINKS = [];     // verknüpfte Einträge [{a, b, note}] (030)
    Forscheraufträge der Kategorie (021) in tasks, gleich mitgeladen, damit sie auch offline da sind
    reg: Kantone des Eintrags mit Hinweis { glarus:"Höchster Gipfel …" } (022) */
 async function loadCats(){
-  const select = "id,name,description,goal,latin,labels,cover_entry_id,"
+  const select = "id,name,description,goal,latin,labels,cover_entry_id,topic,"
     + "entries!entries_category_id_fkey(id,name,subtitle,description,simple,lat,lon,facts,search_terms,wp,labels,confusions,sound_path,sound_page,sound_file,"
     + "images(position,storage_path,source_page,source_file,thumb_x,thumb_y,thumb_zoom,edited),entry_regions(region_id,note)),"
     + "tasks(id,entry_id,kind,question,guess,answer_type,choices,answer,hint,explanation,sort)";
   const url = CFG.url + "/rest/v1/categories?select=" + encodeURIComponent(select)
     + "&order=sort.asc,name.asc&entries.order=sort.asc,name.asc&tasks.order=sort.asc";
-  const r = await fetch(url, { headers:{ apikey:CFG.key } });
+  let r = await fetch(url, { headers:{ apikey:CFG.key } });
+  // Datenbank vor 033 kennt die Spalte topic (Oberbegriff) nicht: dann ohne sie laden
+  if(r.status === 400) r = await fetch(url.replace(encodeURIComponent("topic,"), ""), { headers:{ apikey:CFG.key } });
   if(!r.ok) throw new Error("HTTP " + r.status);
   const rows = await r.json();
   const publicUrl = path => CFG.url + "/storage/v1/object/public/" + CFG.bucket + "/"
     + path.split("/").map(encodeURIComponent).join("/");
   return rows.map(c => ({
-    id:c.id, name:c.name, desc:c.description, goal:c.goal || "", latin:c.latin, labels:c.labels,
+    id:c.id, name:c.name, desc:c.description, goal:c.goal || "", latin:c.latin, labels:c.labels, grp:c.topic || null,
     cover:Math.max(0, c.entries.findIndex(e => e.id === c.cover_entry_id)),
     items:c.entries.map(e => ({
       id:e.id, n:e.name, s:e.subtitle, t:e.description, e:e.simple || "", f:e.facts || [],
@@ -892,6 +894,57 @@ const titleEl = document.getElementById("title");
 const introEl = document.getElementById("intro");
 const catCards = new Map();   // bereits gebaute Karten pro Kategorie (Bilder werden nur einmal geladen)
 let overviewCards = null;
+/* Oberbegriffe (seit 2.32.0): Liste in js/oberbegriffe.js, Zuteilung in categories.topic (033) als cat.grp */
+const GRUPPEN = self.SFF_GRUPPEN || [];
+const groupById = id => GRUPPEN.find(g => g.id === id) || null;
+// Kategorien nach Oberbegriff in der Reihenfolge von GRUPPEN, ohne Oberbegriff zuletzt als «Weitere»; leere fallen weg
+function groupCats(cats){
+  const out = GRUPPEN.map(g => ({ g, cats:cats.filter(c => c.grp === g.id) }));
+  const rest = cats.filter(c => !groupById(c.grp));
+  if(rest.length) out.push({ g:{ id:"", name:"Weitere" }, cats:rest });
+  return out.filter(x => x.cats.length);
+}
+// Gibt es überhaupt Oberbegriffe? (Datenbank vor 033 oder nichts zugeteilt: alles wie bisher)
+const hasGroups = cats => cats.some(c => groupById(c.grp));
+// <option> der Kategorien, mit Oberbegriffen als <optgroup>
+function catOptions(cats, label = c => c.name){
+  const opt = c => `<option value="${esc(c.id)}">${esc(label(c))}</option>`;
+  if(!hasGroups(cats)) return cats.map(opt).join("");
+  return groupCats(cats).map(x => `<optgroup label="${esc(x.g.name)}">${x.cats.map(opt).join("")}</optgroup>`).join("");
+}
+// Auswahl der Oberbegriffe über den Kacheln (Übersicht und #/gruppe/<id>); active = id oder "" für «Alle»
+const groupBar = document.getElementById("groupBar");
+function showGroupBar(active){
+  if(!hasGroups(CATS)) return;
+  const link = (href, name, n, on) => `<a class="group-chip" href="${href}"${on ? ' aria-current="page"' : ""}>${esc(name)}${n != null ? ` <small>${n}</small>` : ""}</a>`;
+  groupBar.innerHTML = link("#/", "Alle", CATS.length, !active)
+    + groupCats(CATS).filter(x => x.g.id).map(x => link("#/gruppe/" + x.g.id, x.g.name, x.cats.length, x.g.id === active)).join("");
+  groupBar.hidden = false;
+}
+// Ein Oberbegriff: alle seine Kacheln auf einmal
+function renderGroup(id){
+  const g = groupById(id), cats = g ? CATS.filter(c => c.grp === g.id) : [];
+  if(!cats.length){ history.replaceState(null, "", "#/"); render(); return; }
+  const n = cats.reduce((s, c) => s + c.items.length, 0);
+  setHead(g.name, `${cats.length} ${cats.length === 1 ? "Kategorie" : "Kategorien"} mit ${n} Einträgen${REGION ? " im " + REGION.title : ""}.`);
+  if(!overviewCards) overviewCards = buildOverview();
+  const di = CATS.some(c => c.items.length) ? CATS.indexOf(dailyPick(dayNumber()).cat) : -1;
+  overviewCards.forEach((b, i) => { b.querySelector(".cat-day").hidden = i !== di; b.classList.toggle("today", i === di); });
+  grid.append(...cats.map(c => overviewCards[CATS.indexOf(c)]));
+  showGroupBar(g.id);
+  showCatProgress();
+}
+// In einer Kategorie: die anderen Kategorien desselben Oberbegriffs
+const catRel = document.getElementById("catRel");
+function showCatRel(cat){
+  const g = groupById(cat.grp);
+  const others = g ? CATS.filter(c => c.grp === g.id && c !== cat) : [];
+  if(!others.length) return;
+  catRel.innerHTML = `<a class="cat-rel-group" href="#/gruppe/${g.id}">${esc(g.name)}</a><span class="cat-rel-label">Verwandt:</span>`
+    + others.map(c => `<a href="#/${esc(c.id)}">${esc(c.name)}</a>`).join("");
+  catRel.hidden = false;
+}
+
 const OVERVIEW_MAX = 9;      // so viele Kategorien zeigt die Übersicht zuerst, der Rest über «Weitere Kategorien»
 let overviewAll = false;     // «Weitere Kategorien» gewählt: gilt bis zum Neuladen
 
@@ -970,7 +1023,7 @@ let lastCat = null;
 function fillPdfSelect(){
   const sel = document.getElementById("pdfCat");
   const keep = lastCat || sel.value;
-  sel.innerHTML = CATS.map(c => `<option value="${esc(c.id)}">${esc(c.name)} (${c.items.length})</option>`).join("");
+  sel.innerHTML = catOptions(CATS, c => `${c.name} (${c.items.length})`);
   if(CATS.some(c => c.id === keep)) sel.value = keep;
   fillPdfItems();
 }
@@ -1434,8 +1487,11 @@ function renderLernSetup(){
       Nach dem Leitner-System kommen Begriffe, die du gut kannst, immer seltener dran, schwierige öfter.
       So bleiben sie dauerhaft im Gedächtnis. Du kannst mehrere Lernsessions nebeneinander haben, jede mit eigenem
       Fortschritt. Gespeichert wird auf diesem Gerät.</p>
-    <div class="lern-cats">${CATS.map(c => `<label><input type="checkbox" value="${esc(c.id)}">
-      ${esc(c.name)} <small>(${c.items.length})</small></label>`).join("")}</div>
+    <div class="lern-cats">${(hasGroups(CATS) ? groupCats(CATS) : [{ g:null, cats:CATS }]).map(x =>
+      (x.g ? `<div class="lern-group"><span>${esc(x.g.name)}</span>
+        <button type="button" class="ghost lern-group-all" data-grp="${esc(x.g.id)}">alle wählen</button></div>` : "")
+      + x.cats.map(c => `<label><input type="checkbox" value="${esc(c.id)}" data-grp="${esc(x.g?.id ?? "")}">
+      ${esc(c.name)} <small>(${c.items.length})</small></label>`).join("")).join("")}</div>
     <p id="lernSum" class="lern-sum"></p>
     <label class="lern-easy-set"><input type="checkbox" id="lernEasy"> Leicht: immer aus 4 Namen wählen statt eintippen (gut für Jüngere)</label>
     <fieldset class="lern-colors"><legend>Farbe</legend>${LERN_FARBEN.map((f, i) => `
@@ -1459,6 +1515,13 @@ function renderLernSetup(){
     document.getElementById("lernStart").disabled = !ids.length;
   };
   lernEl.querySelector(".lern-cats").addEventListener("change", sum);
+  // «alle wählen» hakt alle Kategorien des Oberbegriffs an, sind schon alle angehakt, wieder ab
+  lernEl.querySelectorAll(".lern-group-all").forEach(btn => btn.addEventListener("click", () => {
+    const own = boxes.filter(b => b.dataset.grp === btn.dataset.grp);
+    const on = !own.every(b => b.checked);
+    own.forEach(b => { b.checked = on; });
+    sum();
+  }));
   sum();
   document.getElementById("lernBack")?.addEventListener("click", () => lern ? renderLernQuiz() : renderLernSessions());
   document.getElementById("lernStart").addEventListener("click", () => {
@@ -1668,7 +1731,7 @@ let lastMemoCat = null;
 function fillGameSelect(sel, cats, last){
   const keep = lastCat || last || sel.value;
   sel.innerHTML = `<option value="*">Alle Kategorien gemischt</option>`
-    + cats.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
+    + catOptions(cats);
   if([...sel.options].some(o => o.value === keep)) sel.value = keep;
 }
 function fillGameSelects(){
@@ -2035,7 +2098,7 @@ const cardOf = (cat, item) => cardsOf(cat)[cat.items.indexOf(item)];
 // Ansicht vorbereiten: Lightbox zu, Hinweise der Übersicht weg, Menüseiten ausblenden
 function resetView(pageId){
   if(lightbox.open) lightbox.close();
-  for(const el of [document.getElementById("lernBanner"), document.getElementById("daily"), document.getElementById("regionHero"), catBar, taskBar, document.getElementById("tojHinweis")]) if(el) el.hidden = true;
+  for(const el of [document.getElementById("lernBanner"), document.getElementById("daily"), document.getElementById("regionHero"), catBar, taskBar, document.getElementById("tojHinweis"), groupBar, catRel]) if(el) el.hidden = true;
   setRegionMenu(false);
   quickLearn.hidden = false;
   closeHelp();
@@ -2218,6 +2281,7 @@ function render(){
     return;
   }
   if(first === "jetzt"){ renderSeason(second ? +second - 1 : null); lastCat = null; return; }
+  if(first === "gruppe"){ lastCat = null; renderGroup(second); return; }
   lastCat = cat ? cat.id : null;
   if(!cat){
     setHead("Natur und Schweiz by toj-apps", "", false);
@@ -2241,6 +2305,7 @@ function render(){
       grid.append(...order.slice(0, OVERVIEW_MAX), more);
     }
     document.getElementById("tojHinweis").hidden = false;
+    showGroupBar("");
     showCatProgress();
     showRegionHero();
     showLernBanner();
@@ -2254,6 +2319,7 @@ function render(){
   if(cat.goal){ introEl.innerHTML = `<b>Lernziel:</b> ${esc(cat.goal)}`; introEl.classList.add("goal"); }
   grid.append(...cardsOf(cat), proposeTile(cat));
   showCatBar(cat);
+  showCatRel(cat);
   showTaskBar();
   // Direktlink auf einen Eintrag (#/kategorie/eintrag): Karte zeigen und gross öffnen
   const item = second && cat.items.find(it => slugify(it.n) === second);
@@ -2626,7 +2692,7 @@ function fillQuizSelect(){
   const sel = document.getElementById("quizCat");
   const keep = lastQuizCat || sel.value;
   sel.innerHTML = `<option value="*">Alle Kategorien gemischt</option>`
-    + CATS.map(c => `<option value="${esc(c.id)}">${esc(c.name)} (${c.items.length})</option>`).join("");
+    + catOptions(CATS, c => `${c.name} (${c.items.length})`);
   if([...sel.options].some(o => o.value === keep)) sel.value = keep;
 }
 let lastQuizCat = null;

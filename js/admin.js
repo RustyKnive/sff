@@ -275,6 +275,9 @@ function renderCategory(cat, host = $("main")){
         <div id="aiResult"></div>
       </div>` : ""}
       <label>Beschreibung (Untertitel der Kachel) <input type="text" name="description" value="${esc(c.description)}"></label>
+      ${topicOk() ? `<label>Oberbegriff (Gruppe auf der Startseite, verwandte Kategorien)
+        <select name="topic"><option value="">– keiner –</option>${GRUPPEN.map(g =>
+          `<option value="${g.id}" ${g.id === c.topic ? "selected" : ""}>${esc(g.name)}</option>`).join("")}</select></label>` : ""}
       <label>Lernziel (steht oben in der Kategorie, ein Satz ohne Anzahl) <textarea name="goal" maxlength="300" rows="2">${esc(c.goal || "")}</textarea></label>
       <label class="inline"><input type="checkbox" name="visible" ${c.visible ? "checked" : ""}> Kategorie auf der Seite sichtbar</label>
       <label class="inline"><input type="checkbox" name="latin" ${c.latin ? "checked" : ""}> Untertitel der Einträge ist ein lateinischer Name (kursiv)</label>
@@ -305,6 +308,7 @@ function renderCategory(cat, host = $("main")){
       id:F.id.value.trim(), name:F.name.value.trim(), description:F.description.value.trim(), goal:F.goal.value.trim(),
       latin:F.latin.checked, visible:F.visible.checked, labels:[0,1,2,3].map(i => F["label" + i].value.trim())
     };
+    if(F.topic) row.topic = F.topic.value || null;
     const taken = row.id !== c.id && slugTaken(row.id);
     if(taken){ msg(taken, true); F.id.focus(); return; }
     const chosen = isNew ? aiChosen() : [];
@@ -671,6 +675,9 @@ Schreibe in «kanton» einen kurzen Satz (höchstens 200 Zeichen), was den Eintr
 const aiExample = g => !g ? AI_EXAMPLE
   : AI_EXAMPLE.replace(`"wp": ""`, `"wp": "",\n      "kanton": "Kurzer Satz, was den Eintrag im Kanton besonders macht, z. B. wo er dort häufig ist."`);
 
+/* Oberbegriffe (seit 2.32.0, 033): Liste in js/oberbegriffe.js; das Feld gibt es erst mit Datenbank 33 */
+const GRUPPEN = self.SFF_GRUPPEN || [];
+const topicOk = () => (dbSchema ?? 0) >= 33;
 function aiPrompt(name, count, region){
   return `${AI_INTRO}
 
@@ -682,6 +689,8 @@ Neue Kategorie: «${name}», mit ${count} Einträgen (die bekanntesten zuerst).$
    Bildbeschriftungen vor (Bild 1 zeigt das Ganze, z. B. Baum, Blätter, Früchte, Rinde).
    goal ist das Lernziel der Kategorie: ein Satz für Sek I, was man danach erkennen oder wissen soll, ohne Anzahl.
    latin = true bei Lebewesen: Der Untertitel jedes Eintrags ist dann der lateinische Name. Sonst nennt er Ort, Kanton oder Art.
+   oberbegriff ist die Gruppe der Kategorie, eine dieser Kennungen: ${GRUPPEN.map(g => `${g.id} (${g.name})`).join(", ")};
+   passt keine, leer lassen.
 3. Schreibe jeden Eintrag: ${AI_ENTRY_TASK}
 
 ${AI_RULES}
@@ -698,6 +707,7 @@ Antworte nur mit einem JSON-Codeblock in genau dieser Form (Beispiel-Eintrag aus
   "description": "Die wichtigsten Waldbäume",
   "goal": "Die wichtigsten Waldbäume der Schweiz an Wuchs, Blättern oder Nadeln, Früchten und Rinde erkennen und benennen.",
   "latin": true,
+  "oberbegriff": "pflanzen",
   "labels": ["Baum", "Blätter", "Früchte", "Rinde"],
   "entries": [
     ${aiExample(region)}
@@ -733,7 +743,8 @@ function aiParse(text){
   if(!entries.length) throw new Error("Die Antwort enthält keine Einträge.");
   return {
     passt:r.passt !== false, pruefung:aiStr(r.pruefung), name:aiStr(r.name, 100), description:aiStr(r.description, 200), goal:aiStr(r.goal, 300),
-    latin:!!r.latin, labels:[0,1,2,3].map(i => aiStr(r.labels?.[i], 40)), entries
+    latin:!!r.latin, topic:GRUPPEN.some(g => g.id === r.oberbegriff) ? r.oberbegriff : "",
+    labels:[0,1,2,3].map(i => aiStr(r.labels?.[i], 40)), entries
   };
 }
 
@@ -782,6 +793,7 @@ function setupAi(form){
     if(r.description) F.description.value = r.description;
     if(r.goal) F.goal.value = r.goal;
     F.latin.checked = r.latin;
+    if(F.topic && r.topic) F.topic.value = r.topic;
     F.visible.checked = false;   // wird ausgeblendet angelegt, siehe createWithAi
     r.labels.forEach((l, i) => { if(l) F["label" + i].value = l; });
     out.innerHTML = `
@@ -1866,7 +1878,7 @@ const proposalCount = () => cats.reduce((s, c) => s + c.entries.reduce((n, e) =>
 const regionLinks = id => cats.flatMap(c => c.entries.flatMap(e => e.entry_regions.filter(r => r.region_id === id).map(r => ({ cat:c, e, r }))));
 const regionShort = g => siteUrl() + g.id;   // .htaccess leitet /sff/<id> auf /sff/#/<id> weiter
 // Adressen der Anzeige: Kantone, Kategorien und Seiten teilen sich #/<id>, darum darf keine doppelt vorkommen
-const PAGE_SLUGS = ["lernapp", "auftraege", "spiele", "jetzt", "quiz", "pdf", "hilfe", "einstellungen", "admin", "copyright", "schweiz", "zeitstrahl", "vergleich", "abzeichen", "pfade", "abstimmung"];
+const PAGE_SLUGS = ["gruppe", "lernapp", "auftraege", "spiele", "jetzt", "quiz", "pdf", "hilfe", "einstellungen", "admin", "copyright", "schweiz", "zeitstrahl", "vergleich", "abzeichen", "pfade", "abstimmung"];
 function slugTaken(id){
   if(PAGE_SLUGS.includes(id)) return "Diese Adresse braucht schon eine Seite.";
   if(findCat(id)) return "Es gibt schon eine Kategorie mit dieser ID.";

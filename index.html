@@ -15,6 +15,7 @@
 <!-- Verbindung zu Supabase (URL und öffentlicher Schlüssel) -->
 <script src="config.js"></script>
 <script src="js/version.js"></script>
+<script src="js/oberbegriffe.js"></script>
 <script src="js/wikimedia.js" defer></script>
 <script src="js/index.js" defer></script>
 </head>
@@ -66,12 +67,16 @@
   </div>
   <!-- Leiste in einer Kategorie: Wege zu den Spielen mit dieser Kategorie (js/index.js showCatBar) -->
   <div class="cat-bar" id="catBar" hidden></div>
+  <!-- In einer Kategorie: Oberbegriff und verwandte Kategorien (js/index.js showCatRel, seit 2.32.0) -->
+  <nav class="cat-rel" id="catRel" aria-label="Verwandte Kategorien" hidden></nav>
   <!-- Offener Forscherauftrag (js/index.js showTaskBar), bleibt sichtbar, bis er gelöst ist -->
   <div class="task-bar" id="taskBar" hidden></div>
   <!-- Hinweis der LernApp auf der Übersicht (js/index.js showLernBanner) -->
   <a class="lern-banner" id="lernBanner" href="#/lernapp" hidden></a>
   <!-- Entdeckung des Tages auf der Übersicht (js/index.js showDaily) -->
   <div class="daily" id="daily" hidden><a class="daily-link" id="dailyLink"></a><button type="button" class="daily-next" id="dailyNext" title="Einen anderen zufälligen Eintrag zeigen">Noch eine</button></div>
+  <!-- Oberbegriffe über den Kacheln (js/index.js showGroupBar, seit 2.32.0) -->
+  <nav class="group-bar" id="groupBar" aria-label="Oberbegriffe" hidden></nav>
 </header>
 <main id="grid"></main>
 
@@ -244,6 +249,9 @@
       <p>Die Startseite zeigt eine Kachel pro Kategorie, z. B. Bäume, Vögel oder Berge. Ein Tipp öffnet die Kategorie mit
         allen Einträgen. Jede Karte zeigt bis zu vier Bilder und als letzte Seite den Steckbrief.</p>
       <ul>
+        <li><b>Oberbegriffe:</b> Über den Kacheln stehen «Pflanzen und Pilze», «Tiere», «Landschaft und Wetter» und «Schweiz».
+          Ein Tipp zeigt alle Kategorien dazu, «Alle» wieder die ganze Übersicht. In einer Kategorie führt die Zeile
+          «Verwandt» zu den anderen Kategorien desselben Oberbegriffs.</li>
         <li><b>Blättern:</b> Pfeile links und rechts, die Punkte unten, auf dem Handy wischen, am Computer die Pfeiltasten.</li>
         <li><b>Zurück zur Übersicht:</b> Knopf «Übersicht» oben links oder «Zurück» im Browser.</li>
         <li><b>Spiele zu dieser Kategorie:</b> Die Knöpfe unter der Suche starten Memory, Duell oder Detektiv gleich mit der

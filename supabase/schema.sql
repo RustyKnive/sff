@@ -39,6 +39,7 @@ create table if not exists public.categories (
   name           text not null,
   description    text not null default '',
   goal           text not null default '' check (char_length(goal) <= 300),   -- Lernziel der Kategorie (019)
+  topic          text check (topic is null or topic ~ '^[a-z]+$'),   -- Oberbegriff, Liste in js/oberbegriffe.js (033)
   latin          boolean not null default false,        -- Untertitel = lateinischer Name (kursiv)
   labels         text[] not null default array['Bild 1','Bild 2','Bild 3','Bild 4']
                  check (cardinality(labels) = 4),       -- Beschriftungen der 4 Bilder
