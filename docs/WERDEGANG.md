@@ -4,7 +4,7 @@ Lern- und Nachschlageseite für die Sekundarstufe I: Kategorien wie Bäume, Amph
 je bis zu 4 Bilder, Beschreibung und Steckbrief. Diese Datei hält fest, was die Seite kann und wie sie dahin gekommen ist.
 Sie wird bei jeder neuen Möglichkeit ergänzt.
 
-**Stand:** 23. November 2026 · Version 2.29.3 (Datenbank 32), neue Adresse https://sff.je-net.ch/ · 25 Kategorien mit 420 sichtbaren Einträgen · rund 1420 eigene Bilder (davon 19 KI-Infografiken) ·
+**Stand:** 15. Dezember 2026 · Version 2.29.4 (Datenbank 32), neue Adresse https://sff.je-net.ch/ · 25 Kategorien mit 420 sichtbaren Einträgen · rund 1420 eigene Bilder (davon 19 KI-Infografiken) ·
 73 Verwechslungspaare (71 im Duell) · Tierstimmen für 28 Arten · 54 Forscheraufträge · 5 Kantone (Glarus 101 Einträge; Graubünden, St. Gallen, Zürich, Tessin mit Vorschlägen) ·
 Anleitung für Lehrpersonen als PDF (Mittelstufe und Oberstufe) · Entdeckungskarte mit 85 Orten (Glarus 23) · 71 verknüpfte Einträge (Vorschläge) · 4 Nahrungsnetze · 5 Themenpfade (4 zum Glarnerland)
 
@@ -18,8 +18,7 @@ Anleitung für Lehrpersonen als PDF (Mittelstufe und Oberstufe) · Entdeckungska
   (jeden Tag ein anderer Eintrag aus wechselnden Kategorien, für alle gleich; «Noch eine» zeigt einen weiteren zufälligen Eintrag).
   Die Kategorie dieser Entdeckung ist die **Kategorie des Tages**: Sie steht an diesem Tag als erste Kachel, mit dem Schild «Kategorie des Tages».
   Die Übersicht zeigt zuerst **9 Kategorien**; «Weitere Kategorien» blendet die übrigen ein (seit 2.29.0).
-- **Angebote von lms.je-net.ch** unter den Kategorien der Übersicht (seit 2.29.0): Office-Kurse, Nachhilfe und Kanti-Vorbereitung,
-  die Links öffnen sich in einem neuen Tab.
+- **Kostenlos** und ohne Anmeldung, ohne Preise, Abos oder Werbung für bezahlte Angebote (seit 2.29.4; vorher von 2.29.0 bis 2.29.3 ein Kasten mit Angeboten von lms.je-net.ch).
 - **Suche** über alle Kategorien: deutscher Name, lateinischer Name oder Kategorie, ohne Rücksicht auf Umlaute und Grossschreibung.
 - **Knöpfe «Lernen», «Spielen» und «Drucken»** gleich neben der Suche (Übersicht und Kategorien): führen direkt zur LernApp, zu den Spielen und zum PDF-Druck, damit man diese auch ohne Menü findet. Ein «?» daneben erklärt kurz, was die Seite kann.
 - **Einführung beim ersten Besuch:** vier kurze Schritte (Ansehen – Lernen – Spielen – Womit beginnen?), überspringbar, erscheint danach nicht mehr von selbst.
@@ -674,6 +673,14 @@ sind der allererste Kontakt und das Finden der Erklärungen. Die Spiele entdeckt
   weil die Seite aus Sicherheitsgründen keine eingebetteten Stile erlaubt. Er erscheint nur auf der Übersicht, nicht im Druck.
 - **Wichtig:** Der Block sagt «Bis 31. Dezember 2026 kostenlos». Ab Januar 2027 anpassen oder entfernen (steht auch unter «Offen und geplant»).
 
+### 15. Dezember – Kostenlos, ohne alles mit Geld (Version 2.29.4)
+
+- Der Kasten mit den Angeboten von lms.je-net.ch (Office-Kurse, Nachhilfe, Kanti-Vorbereitung, Jugend-Abo) ist weg.
+  Die App ist kostenlos und zeigt keine Preise, Abos oder Werbung für bezahlte Angebote mehr (Wunsch vom 15. Dezember 2026).
+- Die Hilfe sagt unter «Was kann diese Seite?», dass die App kostenlos ist und keine Anmeldung braucht.
+- Die Zeile «Weitere Apps von toj-apps» mit dem Link auf toj-net.ch bleibt.
+- Die Ideen zur Vermarktung sind aus der Liste «Offen und geplant» und aus der Verwaltung gestrichen.
+
 ---
 
 ## Versionen
@@ -728,6 +735,7 @@ sind der allererste Kontakt und das Finden der Erklärungen. Die Spiele entdeckt
 | 2.29.1 | 3.11.2026 | Kasten mit den Angeboten von lms.je-net.ch so breit wie die Kacheln der Übersicht |
 | 2.29.2 | 23.11.2026 | Fusszeile mit Link «Apps auf toj-net.ch» (Startseite der Web-Apps, neues Fenster) |
 | 2.29.3 | 23.11.2026 | Übersicht: Zeile «Weitere Apps von toj-apps» mit Link auf toj-net.ch unter dem Kasten der Lernplattform |
+| 2.29.4 | 15.12.2026 | Kostenlos ohne alles mit Geld: Kasten mit den Angeboten von lms.je-net.ch entfernt, Hinweis «kostenlos» in der Hilfe |
 
 Ab 2.0.0 bekommt jede Veröffentlichung hier eine Zeile.
 
@@ -798,8 +806,6 @@ Ab 2.0.0 bekommt jede Veröffentlichung hier eine Zeile.
 
 Dieselbe Liste steht in der Verwaltung unter **Ideen** (seit 2.23.0); beide gleich halten.
 
-- **Ab Januar 2027:** Im Werbeblock von lms.je-net.ch auf der Startseite (`index.html`, `#lmsWerbung`) den Satz
-  «Bis 31. Dezember 2026 kostenlos» anpassen oder entfernen; gleich in der Vorlage `lms/unterlagen/werbung/sff-werbeblock.html`.
 - **Noch von Hand zu prüfen** (offener Auftrag vom 2. Oktober 2026): Diese Abläufe liessen sich automatisch nicht testen,
   weil sie die Anmeldung mit zweitem Faktor brauchen oder im Testbrowser nicht auslösen. Nach dem Prüfen hier abhaken.
   - [ ] Verwaltung, Register «Prüfen»: Bild über ↻ durch einen Vorschlag ersetzen (z. B. Eierschwamm, Bild 4 zeigt ein Zelt)
@@ -833,8 +839,7 @@ Dieselbe Liste steht in der Verwaltung unter **Ideen** (seit 2.23.0); beide glei
   - «Welches Tier ruft da?» mit den Tierstimmen.
   - Entdeckungskarte: Flüsse als Linien; Koordinaten bei neuen Orten gleich im Claude-Auftrag.
   - Weitere Kantone.
-  - Bildnachweis mit Urheber und Lizenz, 7 problematische Bilder ersetzen (nur bei Vermarktung).
-  - Vermarktung (Schullizenz, Druckprodukte, Verlag, Anpassungen, Weiterbildungen).
+  - Bildnachweis mit Urheber und Lizenz, 7 problematische Bilder ersetzen.
   - Neue App mit Moodle und weiteren Stufen (zuerst Architektur beraten).
 - **Ideen für die Mittelstufe** (Vorschläge von Claude, 8. Oktober 2026): Lebensräume sortieren, «Wie gross ist das?»
   (Grössenvergleich), Mein Steckbrief (Druckvorlage), Naturtagebuch, Glarner Sagen, Bestimmen mit Ja/Nein-Fragen.

@@ -2035,7 +2035,7 @@ const cardOf = (cat, item) => cardsOf(cat)[cat.items.indexOf(item)];
 // Ansicht vorbereiten: Lightbox zu, Hinweise der Übersicht weg, Menüseiten ausblenden
 function resetView(pageId){
   if(lightbox.open) lightbox.close();
-  for(const el of [document.getElementById("lernBanner"), document.getElementById("daily"), document.getElementById("regionHero"), catBar, taskBar, document.getElementById("lmsWerbung")]) if(el) el.hidden = true;
+  for(const el of [document.getElementById("lernBanner"), document.getElementById("daily"), document.getElementById("regionHero"), catBar, taskBar, document.getElementById("tojHinweis")]) if(el) el.hidden = true;
   setRegionMenu(false);
   quickLearn.hidden = false;
   closeHelp();
@@ -2240,7 +2240,7 @@ function render(){
       });
       grid.append(...order.slice(0, OVERVIEW_MAX), more);
     }
-    document.getElementById("lmsWerbung").hidden = false;
+    document.getElementById("tojHinweis").hidden = false;
     showCatProgress();
     showRegionHero();
     showLernBanner();

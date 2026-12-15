@@ -802,6 +802,12 @@ ul.game-review li{margin:4px 0}
 /* Übersicht: Knopf für die Kategorien nach den ersten 9 (js/index.js OVERVIEW_MAX) */
 .more-cats{grid-column:1/-1;justify-self:center;font:inherit;font-weight:600;padding:10px 22px;border:2px solid var(--accent);border-radius:var(--radius);background:transparent;color:var(--accent);cursor:pointer}
 .more-cats:hover,.more-cats:focus-visible{background:var(--accent-soft)}
+/* Übersicht: Zeile «Weitere Apps von toj-apps» unter dem Raster (seit 2.29.3), so breit wie das Raster */
+.toj-platz{max-width:1200px;margin:0 auto;padding:0 16px}
+.toj-platz[hidden]{display:none}
+.toj-hinweis{margin:0 0 24px;padding:0 4px;font-size:.88rem;color:var(--muted)}
+.toj-hinweis a{color:inherit}
+@media print{.toj-platz{display:none!important}}
 .propose-card:hover,.propose-card:focus-visible{border-color:var(--accent);color:var(--ink)}
 /* Vorlesen in LernApp und Aufträgen (seit 2.26.0) */
 .say-btn,.page button.say-btn:not(.nav):not(.dot),.intro-dlg button.say-btn{padding:3px 12px;border:1px solid var(--accent);border-radius:99px;background:transparent;color:var(--accent);font:inherit;

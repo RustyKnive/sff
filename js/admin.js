@@ -2622,9 +2622,6 @@ function renderWebEdit(w){
 /* «Ideen» (#/ideen, seit 2.23.0): alle vorgemerkten Pendenzen und Ideen an einem Ort, damit nichts verloren geht.
    Feste Liste hier im Code; bei neuen Ideen oder Erledigtem nachführen, gleich wie docs/WERDEGANG.md «Offen und geplant». */
 const IDEEN = [
-  { title:"Termin", hint:"Seit 2.29.0 vorgemerkt.", items:[
-    ["Ab Januar 2027: Werbeblock lms.je-net.ch", "Auf der Startseite steht «Bis 31. Dezember 2026 kostenlos» (index.html, #lmsWerbung). Ab Januar 2027 anpassen oder entfernen, ebenso in der Vorlage im Projekt lms."]
-  ]},
   { title:"Pendenzen der Spielwiese", hint:"Vorgemerkt am 8. Oktober 2026, als Nächstes der Reihe nach.", items:[
     ["Forscheraufträge draussen", "Aufträge mit eigenen Messungen und Beobachtungen, z. B. Föhn (Temperatur und Wind), Bach (Lebensraum der Bachforelle)."],
     ["Weitere Themenpfade und Nahrungsnetze", "In der Verwaltung unter «Pfade und Netze» anlegen, z. B. Netze für Hecke, Acker und Boden oder Pfade zu weiteren Kantonen."],
@@ -2634,8 +2631,7 @@ const IDEEN = [
     ["«Welches Tier ruft da?»","Spiel oder LernApp-Variante mit den Tierstimmen (28 Arten): Stimme hören, Tier wählen."],
     ["Entdeckungskarte erweitern", "Flüsse als Linien statt Punkt (Linth, Rhein, Aare …); bei neuen Einträgen mit festem Ort die Koordinaten gleich im Claude-Auftrag mitliefern lassen."],
     ["Weitere Kantone", "Weitere Kantone mit eigenem Bereich, Kantonszeichen und vorgeschlagenen Einträgen (heute Glarus, Graubünden, St. Gallen, Zürich, Tessin)."],
-    ["Bildnachweis mit Urheber und Lizenz", "Für Druck und Weitergabe Urheber und Lizenz direkt angeben statt nur den Link zu Commons; 7 Bilder mit GFDL oder Persönlichkeitsrechten ersetzen (Lizenzprüfung vom 30.9.2026). Nur nötig bei Vermarktung."],
-    ["Vermarktung", "Möglichkeiten: Schullizenz oder Freemium, Druckprodukte, Verlag oder Organisation, Anpassungen auf Bestellung, Weiterbildungen. Noch nichts entschieden."],
+    ["Bildnachweis mit Urheber und Lizenz", "Für Druck und Weitergabe Urheber und Lizenz direkt angeben statt nur den Link zu Commons; 7 Bilder mit GFDL oder Persönlichkeitsrechten ersetzen (Lizenzprüfung vom 30.9.2026)."],
     ["Neue App", "Mit Verknüpfung zu Moodle und weiteren Stufen (Kategorie › Thema › Unterthema › Einträge), eigenes Hosting mit MariaDB. Zuerst Architektur beraten."]
   ]},
   { title:"Ideen für die Mittelstufe", hint:"Vorschläge von Claude vom 8. Oktober 2026, noch nicht entschieden.", items:[
